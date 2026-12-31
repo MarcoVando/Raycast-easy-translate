@@ -22,22 +22,11 @@ export function Main(): ReactElement {
   const [selectedId, setSelectedId] = useState<string>()
 
   const [userLangFrom, setUserLangFrom] = useState<LanguageCode>()
-  const [inlineLangFrom, setInlineLangFrom] = useState<LanguageCode>('auto')
 
   const rawSourceText = (input.trim() || systemSelection)
-  const sourceText = rawSourceText
-    .replace(langReg, (_, lang) => {
-      const _lang = lang.toLowerCase()
-      if (_lang !== inlineLangFrom)
-        setInlineLangFrom(_lang)
-      return ''
-    })
-    .trim()
-
-  if (rawSourceText === sourceText && inlineLangFrom !== 'auto')
-    setInlineLangFrom('auto')
-
-  const langFrom = userLangFrom ?? inlineLangFrom
+  const langMatch = rawSourceText.match(langReg)
+  const sourceText = (langMatch ? rawSourceText.replace(langReg, '') : rawSourceText).trim()
+  const langFrom = userLangFrom ?? (langMatch ? langMatch[1].toLowerCase() as LanguageCode : 'auto')
 
   const debouncedText = useDebouncedValue(sourceText, 500)
 
@@ -46,6 +35,7 @@ export function Main(): ReactElement {
     [debouncedText, langFrom, langs],
     {
       onError(error) {
+        console.error('Translation failed:', error)
         showToast({
           style: Toast.Style.Failure,
           title: 'Could not translate',
@@ -149,7 +139,7 @@ export function Main(): ReactElement {
                 ? unicodeTransform(item.to.toUpperCase(), 'small_caps')
                 : `${unicodeTransform(item.from.toUpperCase(), 'small_caps')} -> ${unicodeTransform(item.to.toUpperCase(), 'small_caps')}`,
             }]}
-            detail={<TranslateDetail item={item} />}
+            detail={<TranslateDetail item={item} isActive={selectedId === item.to} />}
             actions={
               <ActionPanel>
                 <ActionPanel.Section>
@@ -157,7 +147,7 @@ export function Main(): ReactElement {
                   {
                     webDicts.map((dic, idx) => (
                       <Action.OpenInBrowser
-                        shortcut={idx ? undefined : { modifiers: ['cmd'], key: 'enter' }}
+                        shortcut={idx ? undefined : { modifiers: ['cmd', 'shift'], key: 'enter' }}
                         key={dic.title}
                         title={`Open in ${dic.title}`}
                         url={dic.url!}

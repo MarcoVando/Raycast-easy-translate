@@ -5,8 +5,11 @@ import { getLanguageName } from '../data/languages'
 import type { TranslateResult } from '../types'
 import { translate } from '../logic/translator'
 
-export function TranslateDetail({ item }: { item: TranslateResult }): ReactElement {
-  const { data: translatedBack, isLoading } = usePromise(translate, [item.translated, item.to, item.from])
+export function TranslateDetail({ item, isActive = false }: { item: TranslateResult; isActive?: boolean }): ReactElement {
+  const { data: translatedBack, isLoading } = usePromise(
+    translate,
+    [isActive ? item.translated : '', item.to, item.from],
+  )
 
   let markdown = item.translated
   if (translatedBack) {
