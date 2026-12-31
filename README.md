@@ -10,8 +10,8 @@
 A Raycast extension that translates text to multiple languages at once.
 </p>
 
-> [!WARNING]
-> This project is no longer maintained. Feel free to fork it.
+> Forked from https://github.com/antfu/raycast-multi-translate and actively maintained.
+> The translation backend was changed from Google Translate to the MyMemory service.
 
 <img width="862" src="https://github.com/antfu/raycast-multi-translate/assets/11247099/593bd567-0383-47ad-9a94-b576c2724350">
 
@@ -51,13 +51,15 @@ When you misspell some words, an additional item will be listed, with diffing su
 
 ### Source Language Detection
 
-By default we send the text to Google Translate and let it detect the source language automatically. In some cases, it might not be accurate because different works in different languages can spell the same. For example, `ours` in French means `bear`, but in English, it means `belonging to us`. In this case, if you want to translate `ours` in French, you can add `>fr` to the end of the text to force the source language to be French.
+By default we send the text to the MyMemory translation service and let it detect the source language automatically. In some cases, it might not be accurate because different works in different languages can spell the same. For example, `ours` in French means `bear`, but in English, it means `belonging to us`. In this case, if you want to translate `ours` in French, you can add `>fr` to the end of the text to force the source language to be French.
 
 <img width="862" src="https://github.com/antfu/raycast-multi-translate/assets/11247099/5dc72896-f1ce-440c-8337-8fe8350cb59e">
 
 ## Credits
 
-Originally forked from https://github.com/raycast/extensions/tree/main/extensions/google-translate, thanks to [@gebeto](https://github.com/gebeto) et al.
+Originally forked from https://github.com/antfu/raycast-multi-translate, thanks to [@antfu](https://github.com/antfu) et al. This fork is actively maintained.
+
+The translation logic was changed from Google Translate to the [MyMemory](https://mymemory.translated.com/) service.
 
 <details>
 <summary>Changes from the original extension</summary>
@@ -69,6 +71,7 @@ Originally forked from https://github.com/raycast/extensions/tree/main/extension
 - Cache translation results
 - Make "Use current selection" passive and don't interfere the input field
 - Added spellcheck functionality
+- Switched the translation backend from Google Translate to MyMemory
 
 </details>
 
